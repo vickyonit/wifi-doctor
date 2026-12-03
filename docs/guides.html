@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How‑to guides · WiFi Doctor</title>
+  <meta name="description" content="Step-by-step guides for each Wi‑Fi problem WiFi Doctor finds: a crowded channel, a weak signal, old security, a 54 Mbps speed cap and the slower 2.4 GHz band.">
+  <meta property="og:title" content="WiFi Doctor how‑to guides">
+  <meta property="og:description" content="What each Wi‑Fi problem looks like, why it happens, and how to fix it.">
+  <meta property="og:image" content="https://vickyonit.github.io/wifi-doctor/guides/crowded-overview.png">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="inner">
+      <a href="./"><img src="icon.png" alt=""></a>
+      <strong><a href="./" style="color:inherit">WiFi Doctor</a></strong>
+      <span class="spacer"></span>
+      <a class="small" href="./#install">Install</a>
+      <a class="small" href="https://github.com/vickyonit/wifi-doctor">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding-bottom:56px">
+    <h1>How‑to guides</h1>
+    <p class="lead">What each problem looks like in WiFi Doctor, why it happens, and how to fix it. Start with whatever the app shows under <strong>Fix This</strong>.</p>
+    <div class="guide-nav">
+      <a href="#start">Getting started</a>
+      <a href="#crowded">Crowded channel</a>
+      <a href="#weak">Weak signal</a>
+      <a href="#security">Old security</a>
+      <a href="#capped">Speed capped at 54 Mbps</a>
+      <a href="#band">Slower 2.4 GHz band</a>
+      <a href="#good">Looks good, still slow</a>
+    </div>
+  </header>
+
+  <section class="feature" id="start">
+    <div class="inner">
+      <h2>Getting started</h2>
+      <p class="sub">Measure where you actually use your Mac, not next to the router.</p>
+      <ol class="steps">
+        <li><strong>Open WiFi Doctor from the menu bar.</strong> Look for the Wi‑Fi arcs over a pulse line. A dot on the icon means something needs attention.</li>
+        <li><strong>Read the top line.</strong> It says whether your Wi‑Fi is OK and names the one thing to fix first. Anything else worth fixing is listed under <strong>Also Worth Fixing</strong>.</li>
+        <li><strong>Click Fix This</strong> and follow the numbered steps. Most fixes happen in your router's settings; <strong>Open Router Settings</strong> opens them in your browser.</li>
+        <li><strong>Click Check Again</strong> when you're done. WiFi Doctor measures again and shows before and after, for example "Above noise: 10 dB → 18 dB". You can close the popup while you work: your place in the fix is kept.</li>
+        <li><strong>Run a speed test</strong> (⋯ menu, or Details → Speed) to see the difference in Mbps.</li>
+      </ol>
+      <p class="tip">Router settings pages differ by brand and internet provider. The steps tell you what to look for; the names on your router may be slightly different. If a setting is greyed out, your provider has locked it, and they can change it for you.</p>
+    </div>
+  </section>
+
+  <section class="feature" id="crowded">
+    <div class="inner">
+      <h2>A nearby network is crowding yours</h2>
+      <p class="sub">Fine next to the router, slow a room away. Video calls stutter, often worse in the evening.</p>
+      <div class="pair">
+        <figure><picture><source srcset="guides/crowded-overview-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/crowded-overview.png" alt="WiFi Doctor: Wi‑Fi Could Be Faster, a nearby network is crowding yours"></picture><figcaption>What you'll see</figcaption></figure>
+        <figure><picture><source srcset="guides/crowded-fix-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/crowded-fix.png" alt="Fix steps: move to a quieter channel"></picture><figcaption>After Fix This</figcaption></figure>
+      </div>
+      <h3>Why it happens</h3>
+      <p class="body">Networks on the same channel take turns to talk. When a neighbour's network is nearly as loud as yours where you sit, background noise rises and your signal is only a little above it. Wide 80 and 160 MHz channels cover several channel numbers, so a neighbour can overlap you without showing the same number.</p>
+      <h3>How to fix it</h3>
+      <ol class="steps">
+        <li><strong>Open your router's settings</strong> and sign in. If you've never changed the password, it's often on a sticker on the router.</li>
+        <li><strong>Find the wireless settings for the band you're on</strong> (the app says which, usually 5 GHz).</li>
+        <li><strong>Set the channel the app suggests</strong>, at the width it suggests. Details → Channel shows the channels around you and the best one nearby.</li>
+        <li><strong>If that channel isn't offered</strong>, use the alternatives in the steps. If none are offered, leave the channel as it is.</li>
+        <li><strong>Save, wait a minute</strong> for Wi‑Fi to come back, then Check Again.</li>
+      </ol>
+      <p class="tip">Channels 52 to 144 are shared with weather radar. The router listens for about a minute before using one, and some mesh units can't use them at all. If a mesh unit or device stops connecting after the change, use channel 36 instead.</p>
+    </div>
+  </section>
+
+  <section class="feature" id="weak">
+    <div class="inner">
+      <h2>Signal is weak where you are</h2>
+      <p class="sub">Slow and patchy in one room, fine in another. Speed changes as you move around.</p>
+      <div class="pair">
+        <figure><picture><source srcset="guides/weak-overview-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/weak-overview.png" alt="WiFi Doctor: Wi‑Fi Needs Attention, signal is weak where you are"></picture><figcaption>What you'll see</figcaption></figure>
+        <figure><picture><source srcset="guides/weak-fix-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/weak-fix.png" alt="Fix steps: get a stronger signal"></picture><figcaption>After Fix This</figcaption></figure>
+      </div>
+      <h3>Why it happens</h3>
+      <p class="body">Wi‑Fi fades through walls, floors and doors, and 5 GHz fades faster than 2.4 GHz. Below about −70 dBm the connection slows down to stay reliable. Details → Signal shows the reading: about −60 dBm or higher is strong.</p>
+      <h3>How to fix it</h3>
+      <ol class="steps">
+        <li><strong>Move the router</strong> somewhere higher and more central, out of cabinets and away from the TV and microwave.</li>
+        <li><strong>If you have a mesh unit or extender, put it about halfway</strong> between the router and where you sit. Right next to you, it can only repeat the same weak signal.</li>
+        <li><strong>Pair it</strong>: press WPS on the mesh unit, then on the router, within two minutes. If it won't pair, reset it and try again.</li>
+        <li><strong>Come back to where you usually sit</strong> and Check Again.</li>
+      </ol>
+      <p class="tip">Closing a door between you and the router can cost a lot of signal. Check Again with the door how you usually keep it.</p>
+    </div>
+  </section>
+
+  <section class="feature" id="security">
+    <div class="inner">
+      <h2>Router uses an old security setting</h2>
+      <p class="sub">Strong signal, but speed never goes much past 20 to 30 Mbps, however close you are.</p>
+      <div class="pair">
+        <figure><picture><source srcset="guides/security-overview-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/security-overview.png" alt="WiFi Doctor: Wi‑Fi Could Be Faster, router uses an old security setting"></picture><figcaption>What you'll see</figcaption></figure>
+        <figure><picture><source srcset="guides/security-fix-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/security-fix.png" alt="Fix steps: switch to modern security"></picture><figcaption>After Fix This</figcaption></figure>
+      </div>
+      <h3>Why it happens</h3>
+      <p class="body">Mixed WPA/WPA2 security usually comes with TKIP encryption. Wi‑Fi standards don't allow fast modes with TKIP, so the link drops to 2003‑era speeds of 54 Mbps. The speed cap usually shows up under <strong>Also Worth Fixing</strong> too.</p>
+      <h3>How to fix it</h3>
+      <ol class="steps">
+        <li><strong>Open your router's settings</strong> and sign in.</li>
+        <li><strong>Find the wireless (Wi‑Fi) settings.</strong> Routers with two bands have a page for each; repeat these steps on both.</li>
+        <li><strong>Set security to WPA2‑PSK</strong> (or WPA2/WPA3 if offered) <strong>and encryption to AES only.</strong> Avoid TKIP and TKIP/AES.</li>
+        <li><strong>Turn WMM on</strong> if there's a checkbox for it.</li>
+        <li><strong>Save.</strong> Wi‑Fi restarts for about a minute. Your Wi‑Fi password stays the same. Then Check Again.</li>
+      </ol>
+      <p class="tip">Devices from before about 2010 may only support TKIP. If one stops connecting, change the setting back.</p>
+    </div>
+  </section>
+
+  <section class="feature" id="capped">
+    <div class="inner">
+      <h2>Speed is capped at 54 Mbps</h2>
+      <p class="sub">The signal is good and security is already WPA2, but the link rate sits at 54 Mbps or below.</p>
+      <div class="pair">
+        <figure><picture><source srcset="guides/capped-overview-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/capped-overview.png" alt="WiFi Doctor: Wi‑Fi Could Be Faster, speed is capped at 54 Mbps"></picture><figcaption>What you'll see</figcaption></figure>
+        <figure><picture><source srcset="guides/capped-fix-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/capped-fix.png" alt="Fix steps: remove the speed cap"></picture><figcaption>After Fix This</figcaption></figure>
+      </div>
+      <h3>Why it happens</h3>
+      <p class="body">On a good signal a modern Mac should link at hundreds of Mbps. A rate stuck at 54 Mbps almost always means a router setting is holding it back: WMM (Wi‑Fi Multimedia) switched off, or TKIP encryption still enabled alongside AES. Details → Signal shows the link rate.</p>
+      <h3>How to fix it</h3>
+      <ol class="steps">
+        <li><strong>Open your router's settings</strong> and sign in, then find the wireless settings for each band.</li>
+        <li><strong>Turn WMM on.</strong> On some routers it's under advanced wireless or QoS settings.</li>
+        <li><strong>Make sure encryption is AES only</strong>, not TKIP or TKIP/AES.</li>
+        <li><strong>Save</strong>, wait for Wi‑Fi to come back, then Check Again.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="feature" id="band">
+    <div class="inner">
+      <h2>You're on the slower 2.4 GHz band</h2>
+      <p class="sub">Close to the router with a strong signal, but speeds are modest and the channel is busy.</p>
+      <div class="pair">
+        <figure><picture><source srcset="guides/band-overview-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/band-overview.png" alt="WiFi Doctor: Wi‑Fi Could Be Faster, you're on the slower 2.4 GHz band"></picture><figcaption>What you'll see</figcaption></figure>
+        <figure><picture><source srcset="guides/band-fix-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/band-fix.png" alt="Fix steps: join the 5 GHz network"></picture><figcaption>After Fix This</figcaption></figure>
+      </div>
+      <h3>Why it happens</h3>
+      <p class="body">2.4 GHz reaches further, but it's slower and shared with most neighbours, Bluetooth and microwaves. When you're this close to the router, 5 GHz is usually several times faster.</p>
+      <h3>How to fix it</h3>
+      <ol class="steps">
+        <li><strong>Click Open Wi‑Fi Settings</strong> in the fix.</li>
+        <li><strong>If your router shows two networks</strong>, often one ending in 5G, join that one.</li>
+        <li><strong>If there's only one name</strong>, your Mac picks the band itself. Moving a little closer usually makes it switch to 5 GHz. Then Check Again.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="feature" id="good">
+    <div class="inner">
+      <h2>Wi‑Fi looks good, but it's still slow</h2>
+      <p class="sub">WiFi Doctor finds nothing wrong, yet pages load slowly or calls freeze.</p>
+      <div class="pair">
+        <figure><picture><source srcset="guides/good-overview-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/good-overview.png" alt="WiFi Doctor: Wi‑Fi Looks Good, no problems found"></picture><figcaption>What you'll see</figcaption></figure>
+        <figure><picture><source srcset="guides/good-speed-dark.png" media="(prefers-color-scheme: dark)"><img src="guides/good-speed.png" alt="Speed test with download, upload and delay"></picture><figcaption>Details → Speed</figcaption></figure>
+      </div>
+      <h3>Why it happens</h3>
+      <p class="body">Your Mac's link to the router is healthy, so the slowdown is further along: the router itself, your internet plan, or your provider's network.</p>
+      <h3>What to do</h3>
+      <ol class="steps">
+        <li><strong>Run a speed test</strong> from Details → Speed. It's the test built into macOS and connects to Apple's servers.</li>
+        <li><strong>Compare download with your plan.</strong> Well below it, even with a good signal, points at the router or the provider.</li>
+        <li><strong>Look at Delay When Busy.</strong> High values are what make calls freeze while something else is downloading.</li>
+        <li><strong>Restart the router</strong>, test again, and if it's still slow, contact your internet provider with the numbers.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="inner">
+      <h2>Network names</h2>
+      <p class="body">macOS hides nearby network names from apps without location permission, so Nearby Networks shows "Name hidden". WiFi Doctor works without it. If you allow it (Details → Channel → <strong>Show Network Names…</strong>), it can tell your own router and mesh units apart from neighbours. Without names, networks on exactly your channel and width are treated as your own. WiFi Doctor never reads your location.</p>
+      <p class="fine">Something not covered here? <a href="https://github.com/vickyonit/wifi-doctor/issues">Open an issue</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="inner">
+      <span>WiFi Doctor is open source under the Apache License 2.0.</span>
+      <a href="./">Home</a>
+      <a href="https://github.com/vickyonit/wifi-doctor">Source</a>
+      <a href="https://github.com/vickyonit/wifi-doctor/issues">Report a problem</a>
+    </div>
+  </footer>
+</body>
+</html>

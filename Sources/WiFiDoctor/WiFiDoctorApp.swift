@@ -22,7 +22,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var window: NSWindow?
 
     /// Flags for screenshots, demos and checks:
-    ///   --simulate slow             the slow connection from the blog post
+    ///   --simulate slow|crowded|weak|security|capped|band|good
+    ///                               example readings (slow is the blog post's)
     ///   --appearance light|dark
     ///   --window                    also show the popup's content in a normal window
     ///   --route fix|connection|networks|speed
@@ -30,7 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     ///   --log                       print actions (opened URLs) to stdout
     override init() {
         let args = CommandLine.arguments
-        model = AppModel(simulation: Self.value(after: "--simulate") == "slow" ? .slow : nil)
+        model = AppModel(simulation: Self.value(after: "--simulate").flatMap(Simulation.named))
         super.init()
         switch Self.value(after: "--route") {
         case "fix": if let kind = model.diagnosis?.primary?.kind { model.startFix(kind) }
@@ -58,8 +59,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                               styleMask: [.titled, .fullSizeContentView], backing: .buffered, defer: false)
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
-        window.contentView = NSHostingView(rootView: PopoverView(model: model, location: location))
-        window.setContentSize(window.contentView!.fittingSize)
+        // A hosting controller resizes the window as the content changes, like the popup does.
+        window.contentViewController = NSHostingController(rootView: PopoverView(model: model, location: location))
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         self.window = window

@@ -174,4 +174,29 @@ struct Simulation {
                                conditions: reading)
         return Simulation(reading: reading, scan: scan, history: [test])
     }()
+
+    /// One example per problem, for the how-to guides' screenshots.
+    static func named(_ name: String) -> Simulation? {
+        func ch(_ n: Int, _ w: Int) -> Channel { Channel(number: n, band: n <= 14 ? .ghz2_4 : .ghz5, widthMHz: w) }
+        func nb(_ n: Int, _ w: Int, _ rssi: Int) -> Neighbour { Neighbour(networkName: nil, channel: ch(n, w), rssi: rssi) }
+        func make(_ c: Channel, _ rssi: Int, _ noise: Int, _ tx: Double, _ phy: String, _ sec: SecurityKind,
+                  _ scan: [Neighbour], down: Double, up: Double) -> Simulation {
+            let r = Reading(networkName: "Home", channel: c, rssi: rssi, noise: noise, txRateMbps: tx, phyMode: phy, security: sec)
+            let t = SpeedResult(date: Date().addingTimeInterval(-600), downMbps: down, upMbps: up, idleLatencyMs: 30,
+                                busyLatencyDownMs: 180, busyLatencyUpMs: 240, conditions: r)
+            return Simulation(reading: r, scan: scan, history: [t])
+        }
+        let around = [nb(36, 80, -82), nb(52, 80, -86), nb(6, 20, -70), nb(11, 20, -74)]
+        switch name {
+        case "slow": return .slow
+        case "crowded": return make(ch(157, 80), -62, -80, 200, "802.11ac", .wpa2,
+                                    around + [nb(149, 80, -55), nb(157, 40, -66)], down: 45, up: 38)
+        case "weak": return make(ch(36, 80), -77, -94, 117, "802.11ac", .wpa2, around, down: 38, up: 30)
+        case "security": return make(ch(36, 80), -50, -93, 54, "802.11ac", .wpaMixed, around, down: 31, up: 29)
+        case "capped": return make(ch(36, 80), -52, -93, 54, "802.11ac", .wpa2, around, down: 33, up: 30)
+        case "band": return make(ch(6, 20), -50, -92, 144, "802.11n", .wpa2, around, down: 62, up: 40)
+        case "good": return make(ch(36, 80), -44, -92, 866, "802.11ac", .wpa2, around, down: 190, up: 127)
+        default: return nil
+        }
+    }
 }

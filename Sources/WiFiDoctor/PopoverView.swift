@@ -22,7 +22,7 @@ struct PopoverView: View {
             case .networks:
                 DetailScreen(title: "Nearby Networks", model: model) { NetworksPage(model: model, location: location) }
             case .speed:
-                DetailScreen(title: "Speed", model: model) { SpeedPage(model: model) }
+                DetailScreen(title: "Speed", model: model, height: model.history.count > 1 ? 500 : 340) { SpeedPage(model: model) }
             }
         }
         .frame(width: 380)
@@ -262,13 +262,16 @@ struct BackHeader: View {
 struct DetailScreen<Content: View>: View {
     let title: String
     @ObservedObject var model: AppModel
+    /// Forms scroll themselves and don't report a natural height, so each
+    /// screen says how tall it needs to be.
+    var height: CGFloat = 500
     @ViewBuilder let content: Content
 
     var body: some View {
         VStack(spacing: 0) {
             BackHeader(title: title) { model.route = nil }
             Divider()
-            content.frame(height: 500)
+            content.frame(height: height)
         }
     }
 }
@@ -278,6 +281,25 @@ struct DetailScreen<Content: View>: View {
 struct FixView: View {
     @ObservedObject var model: AppModel
     let kind: FindingKind
+    /// As tall as the steps need, scrolling only past 560 pt.
+    @State private var contentHeight: CGFloat = 400
+
+    private func details(_ plan: FixPlan) -> some View {
+        VStack(alignment: .leading, spacing: 18) {
+            if let result = model.fixResult { ResultCard(check: result) }
+            Text(plan.why)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            StepList(steps: plan.steps)
+            if let caution = plan.caution {
+                Label(caution, systemImage: "info.circle")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(16)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -285,23 +307,15 @@ struct FixView: View {
                let plan = model.fixPlan(for: finding) {
                 BackHeader(title: plan.title) { model.route = nil }
                 Divider()
+                // As tall as the steps need, scrolling only past 560 pt.
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 18) {
-                        if let result = model.fixResult { ResultCard(check: result) }
-                        Text(plan.why)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                        StepList(steps: plan.steps)
-                        if let caution = plan.caution {
-                            Label(caution, systemImage: "info.circle")
-                                .font(.callout)
-                                .foregroundStyle(.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                    .padding(16)
+                    details(plan)
+                        .background(GeometryReader { g in
+                            Color.clear.preference(key: HeightKey.self, value: g.size.height)
+                        })
                 }
-                .frame(height: 420)
+                .frame(height: min(contentHeight, 560))
+                .onPreferenceChange(HeightKey.self) { contentHeight = $0 }
                 Divider()
                 HStack {
                     switch plan.destination {
@@ -379,4 +393,9 @@ struct ResultCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 8).fill(.quaternary.opacity(0.45)))
     }
+}
+
+private struct HeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
 }

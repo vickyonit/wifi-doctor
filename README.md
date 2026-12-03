@@ -10,6 +10,8 @@ It came out of fixing my own slow home Wi‑Fi, from about 20 Mbps to about 180 
 
 Website: https://vickyonit.github.io/wifi-doctor/
 
+How-to guides, one per problem, with screenshots: https://vickyonit.github.io/wifi-doctor/guides.html
+
 ## What it does
 
 It lives in the menu bar. The icon is the app icon's mark (Wi‑Fi arcs over a pulse line), so it isn't confused with the system Wi‑Fi menu, and it shows a dot when something needs attention. Click it for a popup with everything below; there's no separate window.
