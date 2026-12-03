@@ -1,42 +1,9 @@
 import SwiftUI
 import WiFiDoctorCore
 
-/// A native menu: status line, the one action that matters, and the way into the app.
-struct MenuBarMenu: View {
-    @ObservedObject var model: AppModel
-    @Environment(\.openWindow) private var openWindow
-
-    var body: some View {
-        if let diagnosis = model.diagnosis {
-            Text(diagnosis.overall.headline)
-            Text(diagnosis.primary?.title ?? "No problems found")
-            Divider()
-            if let primary = diagnosis.primary {
-                Button("Fix This…") { openMain(fix: primary.kind) }
-            }
-        } else {
-            Text("Wi‑Fi is off or not connected")
-            Divider()
-        }
-        Button("Open WiFi Doctor") { openMain(fix: nil) }
-            .keyboardShortcut("o")
-        Button(model.testing ? "Speed Test Running…" : "Run Speed Test") { model.runSpeedTest() }
-            .disabled(model.testing || model.reading == nil)
-        Divider()
-        Button("About WiFi Doctor") { AppInfo.showAbout() }
-        Button("Quit WiFi Doctor") { NSApplication.shared.terminate(nil) }
-            .keyboardShortcut("q")
-    }
-
-    private func openMain(fix: FindingKind?) {
-        model.pendingFix = fix
-        openWindow(id: "main")
-        NSApp.activate(ignoringOtherApps: true)
-    }
-}
-
-/// A stethoscope, so it isn't mistaken for the system Wi-Fi menu. A dot means
-/// something needs attention.
+/// The app icon's mark (Wi-Fi arcs over a heartbeat line) as a monochrome
+/// template, so it matches the app and isn't mistaken for the system Wi-Fi menu.
+/// A dot means something needs attention.
 struct MenuBarIcon: View {
     @ObservedObject var model: AppModel
 
@@ -45,22 +12,34 @@ struct MenuBarIcon: View {
             .accessibilityLabel(model.diagnosis?.overall.headline ?? "WiFi Doctor")
     }
 
+    /// Same layout as the app icon (scripts/make-icon.swift): the arcs at 360 pt
+    /// centred at y 590 and the pulse at 190 pt centred at y 330, scaled so the
+    /// whole mark fits the menu bar's 18 pt height.
     static func image(attention: Bool) -> NSImage {
-        let config = NSImage.SymbolConfiguration(pointSize: 14, weight: .medium)
-        let base = NSImage(systemSymbolName: "stethoscope", accessibilityDescription: "WiFi Doctor")!
-            .withSymbolConfiguration(config)!
-        guard attention else {
-            base.isTemplate = true
-            return base
+        func symbol(_ name: String, _ points: CGFloat) -> NSImage {
+            NSImage(systemSymbolName: name, accessibilityDescription: nil)!
+                .withSymbolConfiguration(.init(pointSize: points, weight: .bold))!
         }
-        let size = NSSize(width: base.size.width + 3, height: base.size.height)
+        let size = NSSize(width: 20, height: 18)
+        // Measure the mark at icon scale, then fit it.
+        let big = (arcs: symbol("wifi", 360), pulse: symbol("waveform.path.ecg", 190))
+        let top = 590 + big.arcs.size.height / 2, bottom = 330 - big.pulse.size.height / 2
+        let k = size.height / (top - bottom)
+        let arcs = symbol("wifi", 360 * k), pulse = symbol("waveform.path.ecg", 190 * k)
+        func place(_ img: NSImage, centreY: CGFloat) {
+            img.draw(in: NSRect(x: (size.width - img.size.width) / 2, y: (centreY - bottom) * k - img.size.height / 2,
+                                width: img.size.width, height: img.size.height))
+        }
         let image = NSImage(size: size, flipped: false) { _ in
-            base.draw(in: NSRect(origin: .zero, size: base.size))
-            NSColor.black.setFill()
-            NSBezierPath(ovalIn: NSRect(x: size.width - 6, y: size.height - 6, width: 6, height: 6)).fill()
+            place(arcs, centreY: 590)
+            place(pulse, centreY: 330)
+            if attention {
+                NSBezierPath(ovalIn: NSRect(x: size.width - 5, y: size.height - 5, width: 5, height: 5)).fill()
+            }
             return true
         }
         image.isTemplate = true
+        image.accessibilityDescription = "WiFi Doctor"
         return image
     }
 }

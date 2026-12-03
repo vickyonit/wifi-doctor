@@ -3,7 +3,7 @@
 set -eu
 
 cd "$(dirname "$0")/.."
-VERSION="0.1.0"
+VERSION="0.2.0"
 APP="build/WiFi Doctor.app"
 
 swift run -c release core-checks
@@ -31,6 +31,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleShortVersionString</key><string>${VERSION}</string>
   <key>CFBundleVersion</key><string>${VERSION}</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>LSUIElement</key><true/>
   <key>NSLocationUsageDescription</key>
   <string>macOS only shows Wi-Fi network names to apps with location permission. WiFi Doctor uses the names to tell your own router and mesh units apart from neighbours. It never reads your location.</string>
   <key>NSLocationWhenInUseUsageDescription</key>
@@ -49,5 +50,6 @@ if [ "${1:-}" = "--zip" ]; then
   ZIP="build/WiFi-Doctor-${VERSION}.zip"
   rm -f "$ZIP"
   ditto -c -k --keepParent "$APP" "$ZIP"
-  echo "Packaged $ZIP"
+  cp "$ZIP" build/WiFi-Doctor.zip
+  echo "Packaged $ZIP and build/WiFi-Doctor.zip"
 fi

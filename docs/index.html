@@ -54,7 +54,7 @@
     .btn.secondary:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); text-decoration: none; }
     .fine { color: var(--muted); font-size: 14px; margin-top: 14px; }
     .shot { max-width: 980px; margin: 24px auto 0; padding: 0 22px; }
-    .shot img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
+    .shot img { width: 100%; max-width: 420px; display: block; margin: 0 auto; height: auto; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
     section.feature { padding: 88px 22px; }
     section.feature:nth-of-type(even) { background: var(--bg-alt); }
     .feature .inner { max-width: 980px; margin: 0 auto; }
@@ -91,17 +91,17 @@
     <h1>Slow Wi‑Fi, explained.<br>And fixed.</h1>
     <p class="lead">WiFi Doctor tells you in plain words why your Wi‑Fi is slow, then walks you through fixing it, one step at a time.</p>
     <div class="buttons">
-      <a class="btn primary" href="https://github.com/vickyonit/wifi-doctor/releases/latest/download/WiFi-Doctor-0.1.0.zip">Download for Mac</a>
+      <a class="btn primary" href="https://github.com/vickyonit/wifi-doctor/releases/latest/download/WiFi-Doctor.zip">Download for Mac</a>
       <a class="btn secondary" href="https://github.com/vickyonit/wifi-doctor">View on GitHub</a>
     </div>
     <p class="fine">Free and open source · macOS 14 or later · Apple silicon and Intel</p>
   </header>
-  <div class="shot"><img src="overview.png" alt="WiFi Doctor showing that a nearby network is crowding a slow connection, with a Fix This button"></div>
+  <div class="shot"><picture><source srcset="overview-dark.png" media="(prefers-color-scheme: dark)"><img src="overview.png" alt="WiFi Doctor showing that a nearby network is crowding a slow connection, with a Fix This button"></picture></div>
 
   <section class="feature">
     <div class="inner">
       <h2>One answer, not a wall of numbers.</h2>
-      <p class="sub">Open the app and the first thing you see is whether your Wi‑Fi is OK and the single biggest reason it isn't. The detail is there when you want it.</p>
+      <p class="sub">It lives in your menu bar. Click it and the first thing you see is whether your Wi‑Fi is OK and the single biggest reason it isn't. The detail is there when you want it.</p>
       <div class="grid">
         <div class="card"><h3>Crowded channel</h3><p>A neighbour's Wi‑Fi on the same channel, louder than your own router.</p></div>
         <div class="card"><h3>Weak signal</h3><p>Walls and distance cutting the signal where you actually sit.</p></div>
@@ -143,7 +143,7 @@
     <div class="inner">
       <h2>Install</h2>
       <ol class="steps">
-        <li><strong>Download</strong> <a href="https://github.com/vickyonit/wifi-doctor/releases/latest/download/WiFi-Doctor-0.1.0.zip">WiFi-Doctor-0.1.0.zip</a>, unzip it, and move WiFi Doctor to Applications.</li>
+        <li><strong>Download</strong> <a href="https://github.com/vickyonit/wifi-doctor/releases/latest/download/WiFi-Doctor.zip">WiFi-Doctor.zip</a>, unzip it, and move WiFi Doctor to Applications.</li>
         <li><strong>Open it.</strong> The app isn't notarized by Apple yet, so macOS stops it the first time.</li>
         <li><strong>Allow it once:</strong> open System Settings → Privacy &amp; Security, scroll down, and click Open Anyway next to WiFi Doctor.</li>
       </ol>

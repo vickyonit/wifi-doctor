@@ -14,8 +14,12 @@ final class AppModel: ObservableObject {
     @Published private(set) var testing = false
     @Published private(set) var testError: String?
     @Published private(set) var history: [SpeedResult]
-    /// Set to open the fix guide for a finding in the main window.
-    @Published var pendingFix: FindingKind?
+    /// Which screen the popup shows. Kept here, not in the view, so a fix in
+    /// progress survives the popup closing while you change router settings.
+    @Published var route: Route?
+    @Published private(set) var fixBefore: Reading?
+    @Published private(set) var fixResult: FixCheck?
+    @Published private(set) var checking = false
 
     private let store: HistoryStore
     private let simulation: Simulation?
@@ -36,7 +40,7 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// Live readings every few seconds while the main window is open.
+    /// Live readings every few seconds while the popup is open.
     func windowOpened() {
         refresh()
         timer?.invalidate()
@@ -108,6 +112,25 @@ final class AppModel: ObservableObject {
         }
     }
 
+    func startFix(_ kind: FindingKind) {
+        fixBefore = reading
+        fixResult = nil
+        route = .fix(kind)
+    }
+
+    func checkAgain(_ kind: FindingKind) async {
+        guard let before = fixBefore, !checking else { return }
+        checking = true
+        if let after = await remeasure() {
+            fixResult = FixGuide.check(kind, before: before, after: after)
+        }
+        checking = false
+    }
+
+    func finding(_ kind: FindingKind) -> Finding? {
+        diagnosis?.findings.first { $0.kind == kind }
+    }
+
     func fixPlan(for finding: Finding) -> FixPlan? {
         guard let reading else { return nil }
         return FixGuide.plan(for: finding, reading: reading, channels: channels, routerAddress: routerAddress)
@@ -121,8 +144,15 @@ final class AppModel: ObservableObject {
         case .macWiFiSettings:
             url = URL(string: "x-apple.systempreferences:com.apple.wifi-settings-extension")
         }
-        if let url { NSWorkspace.shared.open(url) }
+        guard let url else { return }
+        let opened = NSWorkspace.shared.open(url)
+        if CommandLine.arguments.contains("--log") { print("opened \(url.absoluteString) -> \(opened)"); fflush(stdout) }
     }
+}
+
+enum Route: Equatable {
+    case fix(FindingKind)
+    case connection, networks, speed
 }
 
 /// Example data for screenshots and demos (`--simulate slow`): the real slow

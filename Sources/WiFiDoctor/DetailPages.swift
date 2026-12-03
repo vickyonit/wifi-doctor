@@ -58,7 +58,12 @@ struct NetworksPage: View {
                     LabeledContent("Sharing It", value: crowding.count == 0 ? "No other networks" : crowding.label)
                     LabeledContent("Best Channel Nearby") {
                         if let s = report.suggestion {
-                            Text("\(s.rangeLabel)\(s.radarShared ? ", radar-shared" : "")")
+                            VStack(alignment: .trailing, spacing: 2) {
+                                Text(s.rangeLabel)
+                                if s.radarShared {
+                                    Text("Shared with radar").font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
                         } else {
                             Text("Yours is as good as any")
                         }
