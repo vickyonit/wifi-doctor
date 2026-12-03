@@ -1,0 +1,10 @@
+{
+  "base_rtt": 59.17961502075195,
+  "dl_throughput": 168460576,
+  "ul_throughput": 124976640,
+  "dl_responsiveness": 105.0334701538086,
+  "ul_responsiveness": 331.22100830078125,
+  "interface_name": "en0",
+  "start_date": "2026-12-03 10:56:54.824",
+  "end_date": "2026-12-03 10:57:32.309"
+}
