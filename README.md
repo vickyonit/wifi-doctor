@@ -1,5 +1,7 @@
 # WiFi Doctor
 
+[![Build](https://github.com/vickyonit/wifi-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/vickyonit/wifi-doctor/actions/workflows/ci.yml)
+
 A macOS app that tells you, in plain words, why your Wi‑Fi is slow, and walks you through fixing it.
 
 ![WiFi Doctor showing a slow connection and what to fix](docs/overview.png)

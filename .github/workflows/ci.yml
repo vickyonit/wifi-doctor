@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: swift --version
+
+      - name: Run checks
+        run: swift run core-checks
+
+      - name: Build universal app
+        run: ./scripts/build-app.sh --zip
+
+      - name: Check the app is universal
+        run: lipo -info "build/WiFi Doctor.app/Contents/MacOS/WiFiDoctor" | grep -q "x86_64 arm64"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WiFi-Doctor
+          path: build/WiFi-Doctor-*.zip
